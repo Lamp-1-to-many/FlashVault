@@ -10,30 +10,30 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ea580c'/%3E%3Crect x='18' y='13' width='32' height='36' rx='5' fill='%23fdba74' opacity='0.65' transform='rotate(-6 34 31)'/%3E%3Crect x='14' y='17' width='34' height='36' rx='5' fill='%23ffffff'/%3E%3Cpath d='M33 24l-7 11h6l-1 8 7-11h-6z' fill='%23ea580c'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #fffaf5;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --surface-2: #fff3e6;
-      --border: #eed9c4;
+      --surface-2: #ffffff;
+      --border: #d4d4d8;
       --text: #1f140d;
-      --text-muted: #6b4f3b;
+      --text-muted: #52525b;
       --primary: #ea580c;
       --primary-hover: #c2410c;
-      --primary-soft: #ffedd5;
+      --primary-soft: #ffffff;
       --easy: #059669;
-      --easy-soft: #ecfdf5;
-      --easy-border: #a7f3d0;
+      --easy-soft: #ffffff;
+      --easy-border: #059669;
       --good: #0284c7;
-      --good-soft: #f0f9ff;
-      --good-border: #bae6fd;
+      --good-soft: #ffffff;
+      --good-border: #0284c7;
       --hard: #dc2626;
-      --hard-soft: #fef2f2;
-      --hard-border: #fecaca;
+      --hard-soft: #ffffff;
+      --hard-border: #dc2626;
       --new-c: #d97706;
-      --new-soft: #fef3c7;
+      --new-soft: #ffffff;
       --warn: #d97706;
-      --warn-soft: #fffbeb;
+      --warn-soft: #ffffff;
       --code-bg: #1c1410;
-      --code-text: #fff7ed;
+      --code-text: #ffffff;
       --radius: 12px;
       --radius-sm: 8px;
       --shadow: 0 1px 3px rgba(31, 20, 13, 0.08), 0 1px 2px rgba(31, 20, 13, 0.04);
@@ -71,6 +71,55 @@
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
+    html[data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf6ea;
+      --surface-2: #efe3c8;
+      --border: #d8c7a3;
+      --text: #2c2015;
+      --text-muted: #6e573e;
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --primary-soft: #fde6cc;
+      --code-bg: #2b2117;
+      --code-text: #fbf6ea;
+    }
+
+    html[data-theme="greyscale"] {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-2: #e5e7eb;
+      --border: #d1d5db;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --primary: #374151;
+      --primary-hover: #1f2937;
+      --primary-soft: #e5e7eb;
+      --easy: #374151;
+      --easy-soft: #f3f4f6;
+      --easy-border: #d1d5db;
+      --good: #4b5563;
+      --good-soft: #f3f4f6;
+      --good-border: #d1d5db;
+      --hard: #111827;
+      --hard-soft: #e5e7eb;
+      --hard-border: #9ca3af;
+      --new-c: #6b7280;
+      --new-soft: #f3f4f6;
+      --code-bg: #111827;
+      --code-text: #f9fafb;
+    }
+
+    html[data-theme="sepia"] .app-header,
+    html[data-theme="sepia"] .floating-bottom-nav {
+      background: rgba(251, 246, 234, 0.88);
+    }
+
+    html[data-theme="greyscale"] .app-header,
+    html[data-theme="greyscale"] .floating-bottom-nav {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -88,14 +137,29 @@
       flex-direction: column;
     }
 
-    /* Header & Navigation */
+    /* Hide scrollbars cleanly across browsers */
+    html, body, *, *::before, *::after {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Header & Navigation (ExamVault Frosted Glass Style) */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow);
+    }
+
+    html.dark .app-header {
+      background: rgba(28, 20, 16, 0.86);
     }
 
     .header-inner {
@@ -184,12 +248,200 @@
       margin-left: auto;
     }
 
+    /* Settings Dropdown */
+    .settings-wrap {
+      position: relative;
+    }
+    .settings-dropdown {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      width: 230px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 0.4rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.2rem;
+      z-index: 70;
+    }
+    .settings-dropdown.open {
+      display: flex;
+    }
+    .settings-item {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: left;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      line-height: 1.45;
+    }
+    .settings-item:hover {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+    .settings-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.25rem 0.35rem;
+    }
+
+    /* Floating Curved Bottom Nav (Mobile) */
+    .floating-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      max-width: 440px;
+      margin: 0 auto;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 0.35rem 0.45rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+    }
+    html.dark .floating-bottom-nav {
+      background: rgba(28, 20, 16, 0.88);
+    }
+    .bottom-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.4rem 0.25rem;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      line-height: 1.25;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .bottom-nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* Floating Bottom-Right + Action Button (FAB) */
+    .fab-wrap {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 46;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+    }
+    .fab-menu {
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.45rem;
+    }
+    .fab-menu.open {
+      display: flex;
+    }
+    .fab-menu-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .fab-menu-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .fab-main-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.18s ease;
+    }
+    .fab-main-btn:hover {
+      background: var(--primary-hover);
+    }
+    .fab-main-btn.open svg {
+      transform: rotate(45deg);
+    }
+    .fab-main-btn svg {
+      transition: transform 0.18s ease;
+    }
+
+    .home-footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
     @media (max-width: 720px) {
       .nav-tabs {
-        order: 3;
-        width: 100%;
-        padding-top: 0.35rem;
-        border-top: 1px solid var(--border);
+        display: none;
+      }
+      .floating-bottom-nav {
+        display: grid;
+      }
+      .main-wrap {
+        padding-bottom: 6.25rem;
+      }
+      .fab-wrap {
+        bottom: 5.35rem;
+        right: 1rem;
+      }
+      .toast-wrap {
+        bottom: 5.5rem;
+        right: 0.75rem;
+        left: 0.75rem;
+        max-width: none;
       }
     }
 
@@ -428,10 +680,28 @@
       line-height: 1.45;
     }
 
+    .stat-card { border-top: 3px solid var(--primary); }
+    .stat-easy { border-top-color: var(--easy); }
+    .stat-good { border-top-color: var(--good); }
+    .stat-hard { border-top-color: var(--hard); }
+    .stat-new { border-top-color: var(--new-c); }
     .stat-easy .stat-val { color: var(--easy); }
     .stat-good .stat-val { color: var(--good); }
     .stat-hard .stat-val { color: var(--hard); }
     .stat-new .stat-val { color: var(--new-c); }
+
+    .chevron-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+    .chevron-icon.expanded {
+      transform: rotate(90deg);
+      color: var(--primary);
+    }
 
     /* Progress Bar */
     .progress-track {
@@ -572,7 +842,7 @@
     .badge-easy { background: var(--easy-soft); color: var(--easy); border-color: var(--easy-border); }
     .badge-good { background: var(--good-soft); color: var(--good); border-color: var(--good-border); }
     .badge-hard { background: var(--hard-soft); color: var(--hard); border-color: var(--hard-border); }
-    .badge-new { background: var(--new-soft); color: var(--new-c); }
+    .badge-new { background: var(--new-soft); color: var(--new-c); border-color: var(--new-c); }
     .badge-neutral { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
 
     .chip-group {
@@ -619,23 +889,22 @@
     }
 
     .subject-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 1rem;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      margin-bottom: 1.35rem;
+      box-shadow: none;
     }
 
     .subject-header {
       width: 100%;
-      padding: 0.85rem 1rem;
-      background: var(--surface-2);
+      padding: 0.6rem 0.15rem;
+      background: transparent;
       border: none;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
       color: var(--text);
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       line-height: 1.5;
       display: flex;
@@ -647,20 +916,19 @@
     }
 
     .topic-group {
-      border-bottom: 1px solid var(--border);
-    }
-    .topic-group:last-child {
-      border-bottom: none;
+      border: none;
+      background: transparent;
     }
 
     .topic-header {
       width: 100%;
-      padding: 0.65rem 1rem;
-      background: var(--surface);
+      padding: 0.55rem 0.25rem 0.55rem 0.65rem;
+      background: transparent;
       border: none;
+      border-bottom: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 600;
       line-height: 1.5;
       display: flex;
@@ -672,15 +940,68 @@
     }
 
     .topic-header:hover {
+      color: var(--primary);
+    }
+
+    .subtopic-group {
+      border: none;
+      background: transparent;
+    }
+
+    .subtopic-header {
+      width: 100%;
+      padding: 0.48rem 0.25rem 0.48rem 1.25rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .subtopic-header:hover {
+      color: var(--primary);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+      padding: 0.25rem 0.35rem;
+    }
+
+    .theme-opt-btn {
+      padding: 0.42rem 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
       background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .theme-opt-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .topic-cards {
-      padding: 0.75rem 0.9rem;
+      padding: 0.6rem 0 0.85rem;
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-      background: var(--surface);
+      background: transparent;
       width: 100%;
       box-sizing: border-box;
     }
@@ -1039,12 +1360,30 @@
       <nav class="nav-tabs" aria-label="Main Navigation">
         <button type="button" class="nav-btn active" data-nav="home">Home</button>
         <button type="button" class="nav-btn" data-nav="practice">Practice</button>
-        <button type="button" class="nav-btn" data-nav="bank">Cards Bank</button>
-        <button type="button" class="nav-btn" data-nav="about">About &amp; Guide</button>
+        <button type="button" class="nav-btn" data-nav="bank">Bank</button>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-sm" id="themeToggleBtn" aria-label="Toggle Dark Mode" title="Toggle Dark Mode" style="min-width:40px; padding:0.4rem 0.55rem;"></button>
+        <div class="settings-wrap">
+          <button type="button" class="btn btn-sm" id="settingsMenuBtn" aria-label="Settings" title="Settings" style="min-width:40px; padding:0.4rem 0.55rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <div id="settingsDropdown" class="settings-dropdown" role="menu">
+            <div style="padding:0.3rem 0.55rem 0.15rem; font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-muted);">Theme</div>
+            <div class="theme-grid">
+              <button type="button" class="theme-opt-btn" data-theme-choice="light">Light</button>
+              <button type="button" class="theme-opt-btn" data-theme-choice="dark">Dark</button>
+              <button type="button" class="theme-opt-btn" data-theme-choice="sepia">Sepia</button>
+              <button type="button" class="theme-opt-btn" data-theme-choice="greyscale">Greyscale</button>
+            </div>
+            <div class="settings-divider"></div>
+            <button type="button" class="settings-item" id="openBackupModalBtn">Encrypted Backup</button>
+            <button type="button" class="settings-item" id="openRestoreModalBtn">Restore Backup</button>
+            <button type="button" class="settings-item" id="openExportModalBtn">Export (CSV / JSON)</button>
+            <div class="settings-divider"></div>
+            <button type="button" class="settings-item" id="settingsAboutBtn">About &amp; User Guide</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -1059,7 +1398,6 @@
         </div>
         <div class="toolbar-row">
           <button type="button" class="btn btn-primary" id="homeStartPracticeBtn">Start Practice</button>
-          <button type="button" class="btn" id="homeAddCardBtn">+ Add Card</button>
         </div>
       </div>
 
@@ -1148,6 +1486,11 @@
           </div>
         </div>
       </div>
+
+      <footer class="home-footer">
+        <span><strong>FlashVault</strong> &bull; Bilingual Smart Flashcards</span>
+        <span class="badge badge-neutral">v2.0.0 Offline &amp; PWA</span>
+      </footer>
     </section>
 
     <!-- ==================== PRACTICE PAGE ==================== -->
@@ -1194,12 +1537,23 @@
             </div>
           </div>
           <div id="practiceTopicChips" class="chip-group"></div>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+            <label class="form-label" style="margin:0;">4. Select Subtopics (Multiple Allowed)</label>
+            <div class="toolbar-row">
+              <button type="button" class="btn btn-sm" id="selectAllSubtopicsBtn">Select All</button>
+              <button type="button" class="btn btn-sm" id="clearSubtopicsBtn">Clear</button>
+            </div>
+          </div>
+          <div id="practiceSubtopicChips" class="chip-group"></div>
           <div class="form-hint" id="practiceMatchingCountHint">0 matching cards available</div>
         </div>
 
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="practiceCountInput">4. Number of Cards</label>
+            <label class="form-label" for="practiceCountInput">5. Number of Cards</label>
             <div class="toolbar-row">
               <input type="number" id="practiceCountInput" class="input" style="max-width:130px;" min="1" max="500" value="10" />
               <button type="button" class="btn btn-sm preset-count-btn" data-count="5">5</button>
@@ -1284,18 +1638,13 @@
       <div class="page-header">
         <div>
           <h1 id="bankTitle" class="page-title">Cards Bank</h1>
-          <p class="page-subtitle">Browse by subject and topic, search, edit, bulk delete, import CSV/JSON, or create encrypted backups.</p>
-        </div>
-        <div class="toolbar-row">
-          <button type="button" class="btn btn-primary" id="bankAddCardBtn">+ Add New Card</button>
-          <button type="button" class="btn" id="openImportModalBtn">Bulk Import (CSV / JSON)</button>
-          <button type="button" class="btn" id="openExportModalBtn">Export (CSV / JSON)</button>
-          <button type="button" class="btn" id="openBackupModalBtn">Encrypted Backup</button>
-          <button type="button" class="btn" id="openRestoreModalBtn">Restore Backup</button>
+          <p class="page-subtitle">Browse by subject and topic, search, filter by tags, edit, or bulk delete cards.</p>
         </div>
       </div>
 
-      <div class="panel">
+      <div style="margin-bottom:1.1rem;">
+        <div id="bankSubjectPills" class="chip-group" style="margin-bottom:0.75rem;"></div>
+
         <div class="toolbar-row">
           <div class="search-wrap">
             <input type="search" id="bankSearchInput" class="input" placeholder="Search subject, topic, front, back, or tags (English / हिन्दी)..." />
@@ -1313,10 +1662,10 @@
           <select id="bankTagFilter" class="select" style="width:auto; min-width:140px;">
             <option value="all">All Tags</option>
           </select>
-          <button type="button" class="btn btn-sm" id="toggleAllGroupsBtn">Collapse All</button>
+          <button type="button" class="btn btn-sm" id="toggleAllGroupsBtn">Expand All</button>
         </div>
 
-        <div class="toolbar-row" style="margin-top:0.75rem; padding-top:0.75rem; border-top:1px solid var(--border); justify-content:space-between;">
+        <div class="toolbar-row" style="margin-top:0.65rem; justify-content:space-between;">
           <div class="toolbar-row">
             <button type="button" class="btn btn-sm" id="selectVisibleBtn">Select Visible</button>
             <button type="button" class="btn btn-sm" id="clearSelectionBtn">Clear Selection</button>
@@ -1433,7 +1782,7 @@
       <div class="page-header">
         <div>
           <h1 id="aboutTitle" class="page-title">About &amp; User Guide</h1>
-          <p class="page-subtitle">How FlashVault works, Easy / Good / Hard difficulty rules, formatting syntax, backups, and version history.</p>
+          <p class="page-subtitle">How FlashVault works, navigation, themes, Easy / Good / Hard rules, formatting syntax, backups, and version history.</p>
         </div>
       </div>
 
@@ -1441,24 +1790,24 @@
         <div class="panel">
           <h2 style="margin:0 0 0.6rem; font-size:1.08rem;">About FlashVault</h2>
           <p style="margin:0 0 0.75rem;">
-            FlashVault is a single-file, offline-capable flashcard web app built for desktop and mobile browsers (including GitHub Pages). Once loaded online, it caches itself and persists your data locally in IndexedDB until you clear browsing data.
+            FlashVault is a self-contained, offline-first flashcard web app and Android PWA built for GitHub Pages and mobile/desktop browsers. Once loaded online, it caches itself and persists all data locally in IndexedDB until you clear browsing data.
           </p>
           <ul style="margin:0; padding-left:1.25rem;">
             <li><strong>Bilingual Support:</strong> Generous line height and uniform button heights keep English and हिन्दी (Devanagari) text aligned without clipping.</li>
             <li><strong>Daily Study Streak &amp; Goal:</strong> Track consecutive study days and your daily card target directly on the Home dashboard.</li>
+            <li><strong>ExamVault-Style Navigation:</strong> Frosted top header with a top-right <strong>Settings</strong> gear menu (Light, Dark, Sepia &amp; Greyscale themes, Backups, Export, About), floating curved mobile bottom bar (Home, Practice, Bank), and floating <code>+</code> action button.</li>
             <li><strong>Large Local Storage:</strong> Incremental IndexedDB storage supports thousands of cards and high-resolution images beyond the 5 MB localStorage limit.</li>
-            <li><strong>Zero External Dependencies:</strong> Works completely offline with built-in MathML, code blocks, and rich text formatting.</li>
-            <li><strong>Smart Back Navigation:</strong> Browser Back, mobile swipe Back, and desktop Backspace return to your previous screen.</li>
+            <li><strong>Smart Back Navigation:</strong> Pressing Home rewinds in-app history so Back key / swipe exits cleanly from Home.</li>
           </ul>
         </div>
 
         <div class="panel">
           <h2 style="margin:0 0 0.6rem; font-size:1.08rem;">How Flashcards Work (Easy, Good &amp; Hard)</h2>
           <p style="margin:0 0 0.65rem;">
-            In <strong>Practice</strong> mode, pick a subject, select one or more topics, and choose how many cards to study. Each card stays sized to the taller side so buttons never jump when you flip.
+            In <strong>Practice</strong> mode, select a Subject, multiple Topics, and multiple Subtopics, then set how many cards to study. Each card matches the taller side's height and flips with a smooth 3D animation.
           </p>
           <ul style="margin:0; padding-left:1.25rem;">
-            <li><strong>Show Answer / Next Card:</strong> Reveal the back of the card, or skip ahead to the next card without changing its difficulty rating.</li>
+            <li><strong>Show Answer / Next Card:</strong> Flip between Front (Question) and Back (Answer), or skip to the next card without changing its difficulty.</li>
             <li><strong style="color:var(--hard);">Hard (1-Day Interval):</strong> Marks the card for frequent review, places it in the Hard focus group on Home, and automatically re-queues it within the current session when <em>Retry Hard cards</em> is enabled.</li>
             <li><strong style="color:var(--good);">Good (3-Day Interval):</strong> Marks steady recall and schedules the next review in 3 days.</li>
             <li><strong style="color:var(--easy);">Easy (7-Day Interval):</strong> Marks mastered cards and schedules the next review in 7 days.</li>
@@ -1478,18 +1827,18 @@
               <tr><td><code>1</code></td><td>Rate card as <strong>Hard</strong> (1-day review)</td></tr>
               <tr><td><code>2</code></td><td>Rate card as <strong>Good</strong> (3-day review)</td></tr>
               <tr><td><code>3</code></td><td>Rate card as <strong>Easy</strong> (7-day review)</td></tr>
-              <tr><td><code>Backspace</code> / Back</td><td>Return to the previous in-app view</td></tr>
+              <tr><td><code>Backspace</code> / Back</td><td>Return to the previous in-app view (exits from Home)</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="panel">
           <h2 style="margin:0 0 0.6rem; font-size:1.08rem;">CSV &amp; JSON Import, Export &amp; Tags</h2>
-          <p style="margin:0 0 0.6rem;">Manage large decks easily from the <strong>Cards Bank</strong> page:</p>
+          <p style="margin:0 0 0.6rem;">Manage large decks easily from the floating <code>+</code> button or <strong>Settings</strong> menu:</p>
           <ul style="margin:0; padding-left:1.25rem;">
             <li><strong>CSV Header:</strong> <code>subject,topic,subtopic,front,back,tags</code> (UTF-8 for हिन्दी; wrap commas/newlines in quotes <code>"..."</code>; separate tags with <code>;</code>).</li>
             <li><strong>JSON &amp; Export:</strong> Import JSON arrays or export filtered/all cards to plain CSV (with UTF-8 BOM) or JSON anytime.</li>
-            <li><strong>Tag Filtering &amp; Duplicate Protection:</strong> Filter by <code>#tags</code> in Bank &amp; Practice, and automatically skip duplicate cards on import or warn when adding duplicates.</li>
+            <li><strong>Subject, Topic &amp; Subtopic Bank:</strong> Box-free Subject-wise sections with collapsed-by-default Topics &amp; Subtopics, outline-only card items, clickable bottom <code>#tags</code>, and duplicate protection.</li>
           </ul>
         </div>
       </div>
@@ -1504,7 +1853,7 @@
             <tr><td>Bold / Italic / Underline</td><td><code>**text**</code>, <code>*text*</code>, <code>__text__</code></td><td><strong>Bold</strong>, <em>Italic</em>, <u>Underline</u></td></tr>
             <tr><td>Highlight</td><td><code>==important==</code></td><td><mark>important</mark></td></tr>
             <tr><td>Inline Math</td><td><code>$a^2 + b^2 = c^2$</code></td><td>Renders clean native MathML inline</td></tr>
-            <tr><td>Display Math</td><td><code>$$rac{-b \pm \sqrt{b^2-4ac}}{2a}$$</code></td><td>Centered stacked fractions &amp; roots</td></tr>
+            <tr><td>Display Math</td><td><code>$$\frac{-b \pm \sqrt{b^2-4ac}}{2a}$$</code></td><td>Centered stacked fractions &amp; roots</td></tr>
             <tr><td>Inline &amp; Block Code</td><td><code>`print("hi")`</code> or <code>```python ... ```</code></td><td>Monospace styled code block</td></tr>
             <tr><td>Lists &amp; Quotes</td><td>Start lines with <code>- </code>, <code>1. </code>, or <code>&gt; </code></td><td>Formatted lists and callout quotes</td></tr>
           </tbody>
@@ -1513,23 +1862,51 @@
 
       <div class="uniform-grid">
         <div class="panel">
-          <h2 style="margin:0 0 0.6rem; font-size:1.08rem;">Encrypted Backup &amp; Offline Persistence</h2>
+          <h2 style="margin:0 0 0.6rem; font-size:1.08rem;">Encrypted Backup &amp; Offline PWA</h2>
           <ul style="margin:0; padding-left:1.25rem;">
-            <li><strong>Encrypted Backup:</strong> Uses Web Crypto API (<code>PBKDF2</code> + <code>AES-GCM 256-bit</code>) to lock your cards, images, and Easy/Good/Hard progress into a passphrase-protected <code>.fvault.json</code> file.</li>
+            <li><strong>Encrypted Backup:</strong> Uses Web Crypto API (<code>PBKDF2</code> + <code>AES-GCM 256-bit</code>) to lock your cards, images, and progress into a passphrase-protected <code>.fvault.json</code> file.</li>
             <li><strong>Restore Options:</strong> Merge a backup with your current bank or replace the entire bank cleanly.</li>
-            <li><strong>Offline Persistence &amp; Service Worker:</strong> Requests persistent browser storage (<code>navigator.storage.persist()</code>), caches the app shell, and registers companion <code>sw.js</code> (place <code>sw.js</code> next to <code>index.html</code> on GitHub Pages) for full offline reloads until browsing data is cleared.</li>
+            <li><strong>Offline Persistence &amp; Android PWA:</strong> Requests persistent storage, registers <code>sw.js</code> + <code>manifest.json</code>, and works offline until browsing data is cleared.</li>
           </ul>
         </div>
 
         <div class="panel">
           <h2 style="margin:0 0 0.6rem; font-size:1.08rem;">Version History</h2>
           <ul style="margin:0; padding-left:1.25rem;">
-            <li><strong>v1.0.0 (2026-11-21):</strong> Complete release featuring the Cosmic Orange light/dark theme, browser tab SVG logo, 4-section workspace (Home, Practice, Cards Bank, About &amp; Guide), Daily Study Streak &amp; Goal counter, focused Practice mode with 3D flip animation, auto-matched Front/Back card height, subject &amp; progress bar, Easy/Good/Hard spaced-repetition tracking with in-session Hard card retry, copy-protected Home &amp; Practice views, outline-only Cards Bank with clickable bottom tags, tag filtering, duplicate protection, plain CSV/JSON export &amp; bulk import, English &amp; हिन्दी typography, offline MathML, code blocks, image attachments, high-capacity IndexedDB storage, companion Service Worker (<code>sw.js</code>) for full offline reloads, and AES-GCM encrypted backup/restore.</li>
+            <li><strong>v2.0.0 (2026-12-02):</strong> Clean white &amp; Cosmic Orange UI with ExamVault-style navigation (frosted top header, top-right Settings gear with Light/Dark/Sepia/Greyscale themes, floating curved mobile bottom bar, floating <code>+</code> action button), box-free Subject-wise Cards Bank with Topic &amp; Subtopic hierarchy, multi-topic &amp; multi-subtopic Practice mode with 3D flip and in-session Hard retry, Daily Study Streak &amp; Goal, tag filtering, duplicate protection, plain CSV/JSON export &amp; import, AES-GCM backups, and Android PWA support.</li>
+            <li><strong>v1.0.0 (2026-11-21):</strong> Initial offline bilingual flashcard suite release.</li>
           </ul>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Floating Mobile Bottom Navigation -->
+  <nav class="floating-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav-btn active" data-nav="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="practice">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>Practice</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="bank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Bank</span>
+    </button>
+  </nav>
+
+  <!-- Floating Bottom-Right + Action Button (Home & Bank only) -->
+  <div id="fabAddWrap" class="fab-wrap">
+    <div id="fabMenu" class="fab-menu">
+      <button type="button" class="fab-menu-btn" id="fabAddCardBtn">+ Add Card</button>
+      <button type="button" class="fab-menu-btn" id="openImportModalBtn">Bulk Import (CSV / JSON)</button>
+    </div>
+    <button type="button" class="fab-main-btn" id="fabMainBtn" aria-label="Add or Import Cards" title="Add or Import Cards">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </div>
 
   <!-- ==================== MODALS ==================== -->
   <!-- Bulk Import Modal -->
@@ -1677,8 +2054,9 @@
       let homeDiffTab = 'hard';
       let selectedCardIds = new Set();
       let collapsedSubjects = new Set();
-      let collapsedTopics = new Set();
-      let allCollapsed = false;
+      let expandedTopics = new Set();
+      let expandedSubtopics = new Set();
+      let allExpanded = false;
       let frontImageData = '';
       let backImageData = '';
       let importFormat = 'csv';
@@ -2235,10 +2613,20 @@
         document.querySelectorAll('.page-view').forEach((sec) => {
           sec.classList.toggle('active', sec.id === 'view-' + viewName);
         });
-        document.querySelectorAll('.nav-btn').forEach((btn) => {
+        document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach((btn) => {
           const target = btn.getAttribute('data-nav');
           btn.classList.toggle('active', target === viewName || (viewName === 'editor' && target === 'bank'));
         });
+        const fabWrap = document.getElementById('fabAddWrap');
+        if (fabWrap) {
+          fabWrap.style.display = (viewName === 'home' || viewName === 'bank') ? 'flex' : 'none';
+        }
+        const fabMenu = document.getElementById('fabMenu');
+        const fabMain = document.getElementById('fabMainBtn');
+        if (fabMenu) fabMenu.classList.remove('open');
+        if (fabMain) fabMain.classList.remove('open');
+        const settingsDrop = document.getElementById('settingsDropdown');
+        if (settingsDrop) settingsDrop.classList.remove('open');
 
         if (viewName === 'home') renderHome();
         else if (viewName === 'practice') renderPracticeSetup();
@@ -2422,6 +2810,7 @@
 
       /* ==================== PRACTICE PAGE ==================== */
       let selectedTopics = new Set();
+      let selectedSubtopics = new Set();
 
       function renderPracticeSetup() {
         document.getElementById('practicePageHeader').style.display = 'flex';
@@ -2437,6 +2826,7 @@
         if (subjects.length === 0) {
           subSelect.innerHTML = '<option value="">No subjects available</option>';
           document.getElementById('practiceTopicChips').innerHTML = '<span class="stat-meta">Add cards first to practice.</span>';
+          document.getElementById('practiceSubtopicChips').innerHTML = '';
           document.getElementById('practiceMatchingCountHint').textContent = '0 matching cards available';
           return;
         }
@@ -2477,6 +2867,42 @@
             if (selectedTopics.has(t)) selectedTopics.delete(t);
             else selectedTopics.add(t);
             this.classList.toggle('selected', selectedTopics.has(t));
+            populateSubtopicChips();
+          });
+        });
+
+        populateSubtopicChips();
+      }
+
+      function populateSubtopicChips() {
+        const subject = document.getElementById('practiceSubjectSelect').value;
+        const subtopics = Array.from(new Set(
+          cards
+            .filter((c) => c.subject === subject && selectedTopics.has(c.topic))
+            .map((c) => (c.subtopic || '').trim() || 'General')
+        )).sort();
+        selectedSubtopics = new Set(subtopics);
+        renderSubtopicChips(subtopics);
+      }
+
+      function renderSubtopicChips(subtopics) {
+        const wrap = document.getElementById('practiceSubtopicChips');
+        if (subtopics.length === 0) {
+          wrap.innerHTML = '<span class="stat-meta">Select a topic to view subtopics.</span>';
+          updatePracticeMatchCount();
+          return;
+        }
+        wrap.innerHTML = subtopics.map((st) => {
+          const sel = selectedSubtopics.has(st) ? ' selected' : '';
+          return '<button type="button" class="topic-chip' + sel + '" data-subtopic="' + escapeHtml(st) + '">' + escapeHtml(st) + '</button>';
+        }).join('');
+
+        wrap.querySelectorAll('.topic-chip').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const st = this.getAttribute('data-subtopic');
+            if (selectedSubtopics.has(st)) selectedSubtopics.delete(st);
+            else selectedSubtopics.add(st);
+            this.classList.toggle('selected', selectedSubtopics.has(st));
             updatePracticeMatchCount();
           });
         });
@@ -2492,6 +2918,8 @@
         return cards.filter((c) => {
           if (sub && c.subject !== sub) return false;
           if (!selectedTopics.has(c.topic)) return false;
+          const st = (c.subtopic || '').trim() || 'General';
+          if (!selectedSubtopics.has(st)) return false;
           if (tagFilter !== 'all' && !(c.tags || []).includes(tagFilter)) return false;
           const d = c.difficulty || 'new';
           if (diff === 'due') return d === 'new' || !c.nextReviewAt || c.nextReviewAt <= now;
@@ -2701,6 +3129,24 @@
         subSelect.innerHTML = '<option value="all">All Subjects</option>' + subjects.map((s) => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join('');
         if (subjects.includes(prevSub)) subSelect.value = prevSub;
 
+        const subPillsWrap = document.getElementById('bankSubjectPills');
+        if (subPillsWrap) {
+          const activeSub = subSelect.value;
+          const subCounts = {};
+          cards.forEach((c) => { subCounts[c.subject] = (subCounts[c.subject] || 0) + 1; });
+          let pillsHtml = '<button type="button" class="topic-chip' + (activeSub === 'all' ? ' selected' : '') + '" data-bank-subpill="all">All Subjects (' + cards.length + ')</button>';
+          subjects.forEach((sb) => {
+            pillsHtml += '<button type="button" class="topic-chip' + (activeSub === sb ? ' selected' : '') + '" data-bank-subpill="' + escapeHtml(sb) + '">' + escapeHtml(sb) + ' (' + (subCounts[sb] || 0) + ')</button>';
+          });
+          subPillsWrap.innerHTML = pillsHtml;
+          subPillsWrap.querySelectorAll('[data-bank-subpill]').forEach((btn) => {
+            btn.addEventListener('click', function () {
+              subSelect.value = this.getAttribute('data-bank-subpill');
+              renderBank();
+            });
+          });
+        }
+
         const tagSelect = document.getElementById('bankTagFilter');
         const prevTag = tagSelect.value;
         const allTags = Array.from(new Set(cards.flatMap((c) => c.tags || []))).sort();
@@ -2714,73 +3160,94 @@
 
         const container = document.getElementById('bankGroupsContainer');
         if (filtered.length === 0) {
-          container.innerHTML = '<div class="panel empty-state">No matching flashcards found. Try clearing filters or add a new card.</div>';
+          container.innerHTML = '<div class="empty-state">No matching flashcards found. Try clearing filters or add a new card.</div>';
           return;
         }
 
-        // Group by Subject -> Topic
+        // Group by Subject -> Topic -> Subtopic
         const tree = {};
         filtered.forEach((c) => {
+          const st = (c.subtopic || '').trim() || 'General';
           if (!tree[c.subject]) tree[c.subject] = {};
-          if (!tree[c.subject][c.topic]) tree[c.subject][c.topic] = [];
-          tree[c.subject][c.topic].push(c);
+          if (!tree[c.subject][c.topic]) tree[c.subject][c.topic] = {};
+          if (!tree[c.subject][c.topic][st]) tree[c.subject][c.topic][st] = [];
+          tree[c.subject][c.topic][st].push(c);
         });
+
+        const chevronSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+        const qActive = (document.getElementById('bankSearchInput').value || '').trim().length > 0;
 
         let html = '';
         Object.keys(tree).sort().forEach((sub) => {
           const topicsObj = tree[sub];
-          const subCount = Object.values(topicsObj).reduce((acc, arr) => acc + arr.length, 0);
+          const subCount = Object.values(topicsObj).reduce((acc, stObj) => {
+            return acc + Object.values(stObj).reduce((a, arr) => a + arr.length, 0);
+          }, 0);
           const subCollapsed = collapsedSubjects.has(sub);
 
           html += '<div class="subject-group">';
           html += '<button type="button" class="subject-header" data-toggle-subject="' + escapeHtml(sub) + '">';
           html += '<span>' + escapeHtml(sub) + ' <span class="badge badge-neutral">' + subCount + '</span></span>';
-          html += '<span>' + (subCollapsed ? 'Expand +' : 'Collapse &minus;') + '</span>';
+          html += '<span class="chevron-icon' + (subCollapsed ? '' : ' expanded') + '">' + chevronSvg + '</span>';
           html += '</button>';
 
           if (!subCollapsed) {
             Object.keys(topicsObj).sort().forEach((top) => {
-              const list = topicsObj[top];
+              const subtopicsObj = topicsObj[top];
+              const topCount = Object.values(subtopicsObj).reduce((a, arr) => a + arr.length, 0);
               const topKey = sub + '::' + top;
-              const topCollapsed = collapsedTopics.has(topKey);
+              const topExpanded = qActive || expandedTopics.has(topKey);
 
               html += '<div class="topic-group">';
               html += '<button type="button" class="topic-header" data-toggle-topic="' + escapeHtml(topKey) + '">';
-              html += '<span>' + escapeHtml(top) + ' <span class="badge badge-neutral">' + list.length + '</span></span>';
-              html += '<span style="font-size:0.82rem; color:var(--text-muted);">' + (topCollapsed ? 'Show' : 'Hide') + '</span>';
+              html += '<span>' + escapeHtml(top) + ' <span class="badge badge-neutral">' + topCount + '</span></span>';
+              html += '<span class="chevron-icon' + (topExpanded ? ' expanded' : '') + '">' + chevronSvg + '</span>';
               html += '</button>';
 
-              if (!topCollapsed) {
-                html += '<div class="topic-cards">';
-                list.forEach((c) => {
-                  const checked = selectedCardIds.has(c.id) ? ' checked' : '';
-                  const diffCls = c.difficulty === 'easy' ? 'badge-easy' : c.difficulty === 'good' ? 'badge-good' : c.difficulty === 'hard' ? 'badge-hard' : 'badge-new';
-                  const diffLbl = (!c.difficulty || c.difficulty === 'new') ? 'Unpracticed' : c.difficulty.toUpperCase();
-                  const tagsHtml = (c.tags || []).map((tg) => '<button type="button" class="badge badge-neutral bank-tag-pill" data-tag="' + escapeHtml(tg) + '" style="cursor:pointer;">#' + escapeHtml(tg) + '</button>').join('');
-                  const subtopicHtml = c.subtopic ? '<span class="badge badge-neutral">' + escapeHtml(c.subtopic) + '</span>' : '';
+              if (topExpanded) {
+                Object.keys(subtopicsObj).sort().forEach((st) => {
+                  const list = subtopicsObj[st];
+                  const stKey = topKey + '::' + st;
+                  const stExpanded = qActive || expandedSubtopics.has(stKey);
 
-                  html += '<div class="bank-card">';
-                  html += '<div class="bank-card-top">';
-                  html += '<div class="bank-card-meta">';
-                  html += '<input type="checkbox" class="checkbox-input card-select-chk" data-id="' + escapeHtml(c.id) + '"' + checked + ' aria-label="Select card" />';
-                  html += '<span class="badge ' + diffCls + '">' + diffLbl + '</span>';
-                  html += subtopicHtml;
-                  html += '</div>';
-                  html += '<div class="bank-card-actions">';
-                  html += '<button type="button" class="btn btn-sm edit-card-btn" data-id="' + escapeHtml(c.id) + '">Edit</button>';
-                  html += '<button type="button" class="btn btn-sm btn-danger delete-card-btn" data-id="' + escapeHtml(c.id) + '">Delete</button>';
-                  html += '</div></div>';
+                  html += '<div class="subtopic-group">';
+                  html += '<button type="button" class="subtopic-header" data-toggle-subtopic="' + escapeHtml(stKey) + '">';
+                  html += '<span>' + escapeHtml(st) + ' <span class="badge badge-neutral">' + list.length + '</span></span>';
+                  html += '<span class="chevron-icon' + (stExpanded ? ' expanded' : '') + '">' + chevronSvg + '</span>';
+                  html += '</button>';
 
-                  html += '<div class="bank-card-body">';
-                  html += '<div class="card-side-box rich-content"><div class="card-side-label">Front</div>' + renderRichContent(c.front) + (c.frontImage ? '<img class="flashcard-img" src="' + escapeHtml(c.frontImage) + '" alt="Front image" />' : '') + '</div>';
-                  html += '<div class="card-side-box rich-content"><div class="card-side-label">Back</div>' + renderRichContent(c.back) + (c.backImage ? '<img class="flashcard-img" src="' + escapeHtml(c.backImage) + '" alt="Back image" />' : '') + '</div>';
-                  html += '</div>';
-                  if (tagsHtml) {
-                    html += '<div class="bank-card-tags">' + tagsHtml + '</div>';
+                  if (stExpanded) {
+                    html += '<div class="topic-cards">';
+                    list.forEach((c) => {
+                      const checked = selectedCardIds.has(c.id) ? ' checked' : '';
+                      const diffCls = c.difficulty === 'easy' ? 'badge-easy' : c.difficulty === 'good' ? 'badge-good' : c.difficulty === 'hard' ? 'badge-hard' : 'badge-new';
+                      const diffLbl = (!c.difficulty || c.difficulty === 'new') ? 'Unpracticed' : c.difficulty.toUpperCase();
+                      const tagsHtml = (c.tags || []).map((tg) => '<button type="button" class="badge badge-neutral bank-tag-pill" data-tag="' + escapeHtml(tg) + '" style="cursor:pointer;">#' + escapeHtml(tg) + '</button>').join('');
+
+                      html += '<div class="bank-card">';
+                      html += '<div class="bank-card-top">';
+                      html += '<div class="bank-card-meta">';
+                      html += '<input type="checkbox" class="checkbox-input card-select-chk" data-id="' + escapeHtml(c.id) + '"' + checked + ' aria-label="Select card" />';
+                      html += '<span class="badge ' + diffCls + '">' + diffLbl + '</span>';
+                      html += '</div>';
+                      html += '<div class="bank-card-actions">';
+                      html += '<button type="button" class="btn btn-sm edit-card-btn" data-id="' + escapeHtml(c.id) + '">Edit</button>';
+                      html += '<button type="button" class="btn btn-sm btn-danger delete-card-btn" data-id="' + escapeHtml(c.id) + '">Delete</button>';
+                      html += '</div></div>';
+
+                      html += '<div class="bank-card-body">';
+                      html += '<div class="card-side-box rich-content"><div class="card-side-label">Front</div>' + renderRichContent(c.front) + (c.frontImage ? '<img class="flashcard-img" src="' + escapeHtml(c.frontImage) + '" alt="Front image" />' : '') + '</div>';
+                      html += '<div class="card-side-box rich-content"><div class="card-side-label">Back</div>' + renderRichContent(c.back) + (c.backImage ? '<img class="flashcard-img" src="' + escapeHtml(c.backImage) + '" alt="Back image" />' : '') + '</div>';
+                      html += '</div>';
+                      if (tagsHtml) {
+                        html += '<div class="bank-card-tags">' + tagsHtml + '</div>';
+                      }
+                      html += '</div>';
+                    });
+                    html += '</div>';
                   }
                   html += '</div>';
                 });
-                html += '</div>';
               }
               html += '</div>';
             });
@@ -2803,8 +3270,17 @@
         container.querySelectorAll('[data-toggle-topic]').forEach((btn) => {
           btn.addEventListener('click', function () {
             const k = this.getAttribute('data-toggle-topic');
-            if (collapsedTopics.has(k)) collapsedTopics.delete(k);
-            else collapsedTopics.add(k);
+            if (expandedTopics.has(k)) expandedTopics.delete(k);
+            else expandedTopics.add(k);
+            renderBank();
+          });
+        });
+
+        container.querySelectorAll('[data-toggle-subtopic]').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const k = this.getAttribute('data-toggle-subtopic');
+            if (expandedSubtopics.has(k)) expandedSubtopics.delete(k);
+            else expandedSubtopics.add(k);
             renderBank();
           });
         });
@@ -3288,23 +3764,30 @@
 
       /* ==================== EVENT BINDINGS ==================== */
       function bindEvents() {
-        // Theme
-        const moonSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-        const sunSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-        function syncThemeIcon(isDark) {
-          const btn = document.getElementById('themeToggleBtn');
-          btn.innerHTML = isDark ? sunSvg : moonSvg;
-          btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
-          btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        // Theme (Light, Dark, Sepia, Greyscale in Settings)
+        function applyTheme(mode) {
+          const valid = ['light', 'dark', 'sepia', 'greyscale'];
+          const m = valid.includes(mode) ? mode : 'light';
+          document.documentElement.classList.toggle('dark', m === 'dark');
+          if (m === 'light' || m === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+          } else {
+            document.documentElement.setAttribute('data-theme', m);
+          }
+          document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+            btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === m);
+          });
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', m === 'dark' ? '#1c1410' : m === 'sepia' ? '#f4ecd8' : m === 'greyscale' ? '#374151' : '#ea580c');
+          }
+          safeSetLS(LS_THEME_KEY, m);
         }
-        const savedTheme = safeGetLS(LS_THEME_KEY, 'light');
-        const initDark = savedTheme === 'dark';
-        if (initDark) document.documentElement.classList.add('dark');
-        syncThemeIcon(initDark);
-        document.getElementById('themeToggleBtn').addEventListener('click', function () {
-          const isDark = document.documentElement.classList.toggle('dark');
-          safeSetLS(LS_THEME_KEY, isDark ? 'dark' : 'light');
-          syncThemeIcon(isDark);
+        applyTheme(safeGetLS(LS_THEME_KEY, 'light'));
+        document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            applyTheme(this.getAttribute('data-theme-choice'));
+          });
         });
 
         // Disable copy on Home and Practice pages
@@ -3317,10 +3800,37 @@
 
         // Navigation
         document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('home'));
-        document.querySelectorAll('.nav-btn').forEach((btn) => {
+        document.querySelectorAll('.nav-btn, .bottom-nav-btn').forEach((btn) => {
           btn.addEventListener('click', function () {
             switchView(this.getAttribute('data-nav'));
           });
+        });
+
+        // Settings gear dropdown
+        const settingsBtn = document.getElementById('settingsMenuBtn');
+        const settingsDrop = document.getElementById('settingsDropdown');
+        settingsBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          settingsDrop.classList.toggle('open');
+        });
+        document.getElementById('settingsAboutBtn').addEventListener('click', () => switchView('about'));
+
+        // Floating + FAB menu
+        const fabMainBtn = document.getElementById('fabMainBtn');
+        const fabMenu = document.getElementById('fabMenu');
+        fabMainBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          fabMenu.classList.toggle('open');
+          fabMainBtn.classList.toggle('open');
+        });
+        document.getElementById('fabAddCardBtn').addEventListener('click', () => openCardEditor(null));
+
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.settings-wrap')) settingsDrop.classList.remove('open');
+          if (!e.target.closest('.fab-wrap')) {
+            fabMenu.classList.remove('open');
+            fabMainBtn.classList.remove('open');
+          }
         });
 
         // Home buttons
@@ -3333,7 +3843,6 @@
           showToast('Daily goal updated to ' + val + ' cards.');
         });
         document.getElementById('homeStartPracticeBtn').addEventListener('click', () => switchView('practice'));
-        document.getElementById('homeAddCardBtn').addEventListener('click', () => openCardEditor(null));
 
         document.getElementById('quickHardBtn').addEventListener('click', () => quickPracticeDifficulty('hard'));
         document.getElementById('quickGoodBtn').addEventListener('click', () => quickPracticeDifficulty('good'));
@@ -3361,6 +3870,14 @@
         document.getElementById('clearTopicsBtn').addEventListener('click', function () {
           selectedTopics.clear();
           document.querySelectorAll('#practiceTopicChips .topic-chip').forEach((b) => b.classList.remove('selected'));
+          populateSubtopicChips();
+        });
+        document.getElementById('selectAllSubtopicsBtn').addEventListener('click', function () {
+          populateSubtopicChips();
+        });
+        document.getElementById('clearSubtopicsBtn').addEventListener('click', function () {
+          selectedSubtopics.clear();
+          document.querySelectorAll('#practiceSubtopicChips .topic-chip').forEach((b) => b.classList.remove('selected'));
           updatePracticeMatchCount();
         });
         document.querySelectorAll('.preset-count-btn').forEach((btn) => {
@@ -3393,20 +3910,25 @@
         document.getElementById('summaryGoHomeBtn').addEventListener('click', () => switchView('home'));
 
         // Bank controls
-        document.getElementById('bankAddCardBtn').addEventListener('click', () => openCardEditor(null));
         document.getElementById('bankSearchInput').addEventListener('input', renderBank);
         document.getElementById('bankSubjectFilter').addEventListener('change', renderBank);
         document.getElementById('bankDiffFilter').addEventListener('change', renderBank);
         document.getElementById('bankTagFilter').addEventListener('change', renderBank);
         document.getElementById('toggleAllGroupsBtn').addEventListener('click', function () {
-          allCollapsed = !allCollapsed;
+          allExpanded = !allExpanded;
           collapsedSubjects.clear();
-          collapsedTopics.clear();
-          if (allCollapsed) {
-            cards.forEach((c) => collapsedSubjects.add(c.subject));
-            this.textContent = 'Expand All';
-          } else {
+          expandedTopics.clear();
+          expandedSubtopics.clear();
+          if (allExpanded) {
+            cards.forEach((c) => {
+              const topKey = c.subject + '::' + c.topic;
+              const st = (c.subtopic || '').trim() || 'General';
+              expandedTopics.add(topKey);
+              expandedSubtopics.add(topKey + '::' + st);
+            });
             this.textContent = 'Collapse All';
+          } else {
+            this.textContent = 'Expand All';
           }
           renderBank();
         });
